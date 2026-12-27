@@ -50,62 +50,63 @@ def format_metric(value: int, suffix_under_1k: str = "") -> str:
 
 def render_svg(cards: list[tuple[str, str, str]], dark: bool) -> str:
     if dark:
-        bg_top = "#101015"
-        bg_bot = "#09090d"
-        stroke = "#24242c"
-        rim = "#ffffff"
-        rim_op = "0.24"
-        label_col = "#8e8e98"
-        value_col = "#f5f5f7"
-        sub_col = "#6e6e78"
-        dot_col = "#f5f5f7"
-        dot_op = "0.35"
+        label_col = "#8ea3bc"
+        value_col = "#f4f7fb"
+        sub_col = "#7a8b9f"
+        star_col = "#d6f1ff"
+        div_col = "#d6f1ff"
+        div_op = "0.18"
     else:
-        bg_top = "#ffffff"
-        bg_bot = "#f3f3f7"
-        stroke = "#d8d8e2"
-        rim = "#09090b"
-        rim_op = "0.08"
-        label_col = "#52525b"
-        value_col = "#09090b"
-        sub_col = "#71717a"
-        dot_col = "#09090b"
-        dot_op = "0.28"
+        label_col = "#475569"
+        value_col = "#0d1117"
+        sub_col = "#64748b"
+        star_col = "#2d5e88"
+        div_col = "#0d1117"
+        div_op = "0.14"
 
-    card_xml: list[str] = []
-    width = 232
-    height = 100
-    gap = 24
-    y = 10
+    col_w = 250
+    col_xml: list[str] = []
+
     for idx, (label, value, subtitle) in enumerate(cards):
-        x = idx * (width + gap)
-        cx = x + width - 20
-        cy = y + 20
-        card_xml.append(
+        cx = idx * col_w + col_w / 2
+        if idx > 0:
+            dx = idx * col_w
+            col_xml.append(
+                f'  <rect x="{dx - 0.5}" y="22" width="1" height="52" fill="url(#vdiv)" fill-opacity="{div_op}"/>'
+            )
+
+        # Small crisp accent 4-point star next to column label (centered row approximation)
+        star_x = cx - 84
+        star_y = 24
+        star_pts = (
+            f"{star_x:.1f},{star_y - 4.0:.1f} {star_x + 1.1:.1f},{star_y - 1.1:.1f} "
+            f"{star_x + 4.0:.1f},{star_y:.1f} {star_x + 1.1:.1f},{star_y + 1.1:.1f} "
+            f"{star_x:.1f},{star_y + 4.0:.1f} {star_x - 1.1:.1f},{star_y + 1.1:.1f} "
+            f"{star_x - 4.0:.1f},{star_y:.1f} {star_x - 1.1:.1f},{star_y - 1.1:.1f}"
+        )
+        col_xml.append(
             f'  <g>\n'
-            f'    <rect x="{x + 0.5}" y="{y + 0.5}" width="{width - 1}" height="{height - 1}" rx="14" fill="url(#card-bg)" stroke="{stroke}" stroke-width="1"/>\n'
-            f'    <line x1="{x + 18}" y1="{y + 1}" x2="{x + width - 18}" y2="{y + 1}" stroke="{rim}" stroke-opacity="{rim_op}" stroke-width="1"/>\n'
-            f'    <circle cx="{cx}" cy="{cy}" r="2.2" fill="{dot_col}" fill-opacity="{dot_op}"/>\n'
-            f'    <text x="{x + 20}" y="{y + 25}" class="mono" font-size="10" font-weight="600" letter-spacing="1.2" fill="{label_col}">{escape(label)}</text>\n'
-            f'    <text x="{x + 20}" y="{y + 62}" class="sans" font-size="31" font-weight="700" letter-spacing="-0.8" fill="{value_col}">{escape(value)}</text>\n'
-            f'    <text x="{x + 20}" y="{y + 84}" class="mono" font-size="10.5" font-weight="400" fill="{sub_col}">{escape(subtitle)}</text>\n'
+            f'    <text x="{cx:.1f}" y="27" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" letter-spacing="1.4" fill="{label_col}">{escape(label)}</text>\n'
+            f'    <text x="{cx:.1f}" y="62" text-anchor="middle" class="sans" font-size="34" font-weight="700" letter-spacing="-1" fill="{value_col}">{escape(value)}</text>\n'
+            f'    <text x="{cx:.1f}" y="82" text-anchor="middle" class="mono" font-size="10" font-weight="400" fill="{sub_col}">{escape(subtitle)}</text>\n'
             f'  </g>'
         )
 
     summary = " | ".join(f"{label}: {value}" for label, value, _ in cards)
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="120" viewBox="0 0 1000 120" role="img" aria-label="{escape(summary)}">\n'
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="96" viewBox="0 0 1000 96" role="img" aria-label="{escape(summary)}">\n'
         f'  <defs>\n'
-        f'    <linearGradient id="card-bg" x1="0%" y1="0%" x2="0%" y2="100%">\n'
-        f'      <stop offset="0%" stop-color="{bg_top}"/>\n'
-        f'      <stop offset="100%" stop-color="{bg_bot}"/>\n'
+        f'    <linearGradient id="vdiv" x1="0" y1="0" x2="0" y2="1">\n'
+        f'      <stop offset="0%" stop-color="{div_col}" stop-opacity="0"/>\n'
+        f'      <stop offset="50%" stop-color="{div_col}" stop-opacity="1"/>\n'
+        f'      <stop offset="100%" stop-color="{div_col}" stop-opacity="0"/>\n'
         f'    </linearGradient>\n'
         f'    <style>\n'
-        f"      .sans {{ font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Helvetica, Arial, sans-serif; }}\n"
+        f"      .sans {{ font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; font-variant-numeric: tabular-nums; }}\n"
         f"      .mono {{ font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace; }}\n"
         f'    </style>\n'
         f'  </defs>\n'
-        + "\n".join(card_xml)
+        + "\n".join(col_xml)
         + "\n</svg>\n"
     )
 
