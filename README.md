@@ -9,22 +9,16 @@
 </p>
 
 <p align="center">
-  <a href="https://hasibm.com"><strong>hasibm.com</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://www.youtube.com/@Hasib_on">YouTube</a> &nbsp;&middot;&nbsp;
-  <a href="https://x.com/hasib_on">X</a> &nbsp;&middot;&nbsp;
-  <a href="https://www.instagram.com/hasib_on_/">Instagram</a> &nbsp;&middot;&nbsp;
-  <a href="https://www.tiktok.com/@hasib_on">TikTok</a> &nbsp;&middot;&nbsp;
-  <a href="https://www.facebook.com/share/19vHjuY2Ys/">Facebook</a> &nbsp;&middot;&nbsp;
-  <a href="https://buymeacoffee.com/Lite.Wallpaper">Support</a>
+  <a href="https://hasibm.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/social-web-dark.webp" type="image/webp" /><source media="(prefers-color-scheme: light)" srcset="./assets/social-web-light.webp" type="image/webp" /><img src="./assets/social-web-dark.webp" alt="hasibm.com" height="40" /></picture></a><a href="https://www.youtube.com/@Hasib_on"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/social-youtube-dark.webp" type="image/webp" /><source media="(prefers-color-scheme: light)" srcset="./assets/social-youtube-light.webp" type="image/webp" /><img src="./assets/social-youtube-dark.webp" alt="YouTube @Hasib_on" height="40" /></picture></a><a href="https://x.com/hasib_on"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/social-x-dark.webp" type="image/webp" /><source media="(prefers-color-scheme: light)" srcset="./assets/social-x-light.webp" type="image/webp" /><img src="./assets/social-x-dark.webp" alt="X @hasib_on" height="40" /></picture></a><a href="https://www.instagram.com/hasib_on_/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/social-instagram-dark.webp" type="image/webp" /><source media="(prefers-color-scheme: light)" srcset="./assets/social-instagram-light.webp" type="image/webp" /><img src="./assets/social-instagram-dark.webp" alt="Instagram @hasib_on_" height="40" /></picture></a><a href="https://www.tiktok.com/@hasib_on"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/social-tiktok-dark.webp" type="image/webp" /><source media="(prefers-color-scheme: light)" srcset="./assets/social-tiktok-light.webp" type="image/webp" /><img src="./assets/social-tiktok-dark.webp" alt="TikTok @hasib_on" height="40" /></picture></a><a href="https://www.facebook.com/share/19vHjuY2Ys/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/social-facebook-dark.webp" type="image/webp" /><source media="(prefers-color-scheme: light)" srcset="./assets/social-facebook-light.webp" type="image/webp" /><img src="./assets/social-facebook-dark.webp" alt="Facebook" height="40" /></picture></a><a href="https://buymeacoffee.com/Lite.Wallpaper"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/social-support-dark.webp" type="image/webp" /><source media="(prefers-color-scheme: light)" srcset="./assets/social-support-light.webp" type="image/webp" /><img src="./assets/social-support-dark.webp" alt="Support on Buy Me a Coffee" height="40" /></picture></a>
 </p>
 
 <br />
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/metrics-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/metrics-light.svg" />
-    <img alt="Live GitHub metrics for HM-dev3" src="./assets/metrics-dark.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/metrics-dark.webp" type="image/webp" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/metrics-light.webp" type="image/webp" />
+    <img alt="Live GitHub telemetry for HM-dev3" src="./assets/metrics-dark.webp" width="100%" />
   </picture>
 </p>
 

@@ -20,19 +20,22 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Generate live metrics SVGs
+      - name: Install Pillow
+        run: pip install --quiet pillow
+
+      - name: Generate live 3D telemetry WebPs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 .github/scripts/update_metrics.py
 
-      - name: Commit updated SVGs if changed
+      - name: Commit updated WebPs if changed
         run: |
-          if git diff --quiet assets/metrics-dark.svg assets/metrics-light.svg; then
+          if git diff --quiet assets/metrics-dark.webp assets/metrics-light.webp; then
             echo "Metrics unchanged."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/metrics-dark.svg assets/metrics-light.svg
+          git add assets/metrics-dark.webp assets/metrics-light.webp
           git commit -m "chore: refresh live profile metrics"
           git push
