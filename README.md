@@ -41,7 +41,7 @@
 **[Lite Wallpaper](https://github.com/HM-dev3/lite-wallpaper)** &nbsp;·&nbsp; <sub>Windows · Linux · Rust · D3D11</sub> &nbsp;·&nbsp; [Releases &rarr;](https://github.com/HM-dev3/lite-wallpaper/releases/latest)<br />
 Zero-copy native live wallpaper, desktop tools &amp; widget engine built with pure Rust, Direct3D 11, Direct2D, and Media Foundation — plus Qt6/libmpv on Linux.
 
-**[GameZ](https://github.com/HM-dev3/Gamz)** &nbsp;·&nbsp; <sub>Android · Rust · Vulkan</sub> &nbsp;·&nbsp; [Releases &rarr;](https://github.com/HM-dev3/Gamz/releases)<br />
+**[GameZ](https://github.com/HM-dev3/GameZ)** &nbsp;·&nbsp; <sub>Android · Rust · Vulkan</sub> &nbsp;·&nbsp; [Releases &rarr;](https://github.com/HM-dev3/GameZ/releases)<br />
 Native frame-generation engine, gaming performance suite, and floating command dock with real-time Vulkan shaders and zero-root Wireless Debugging setup.
 
 **[Vesper](https://github.com/HM-dev3/Vesper)** &nbsp;·&nbsp; <sub>Android · Windows · Rust</sub> &nbsp;·&nbsp; [Releases &rarr;](https://github.com/HM-dev3/Vesper/releases/latest)<br />
